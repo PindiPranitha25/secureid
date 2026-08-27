@@ -1,5 +1,5 @@
 const express = require("express");
-const { generateSecret, generateURI, verify } = require("otplib");
+const otplib = require("otplib");
 const QRCode = require("qrcode");
 
 const { users } = require("../data/store");
@@ -33,18 +33,20 @@ router.post("/mfa/setup", async (req, res) => {
       });
     }
 
-    // Generate a new TOTP secret
-    const secret = generateSecret();
+    // Generate TOTP secret
+    const secret = otplib.authenticator.generateSecret();
 
-    // Create the authenticator URI
-    const otpauthUrl = generateURI({
-      issuer: "SecureID",
-      label: user.email,
-      secret
-    });
+    // Create authenticator URI
+    const otpauthUrl =
+      otplib.authenticator.keyuri(
+        user.email,
+        "SecureID",
+        secret
+      );
 
     // Generate QR code
-    const qrCode = await QRCode.toDataURL(otpauthUrl);
+    const qrCode =
+      await QRCode.toDataURL(otpauthUrl);
 
     // Store temporarily for verification
     user.mfaSecret = secret;
@@ -101,12 +103,14 @@ router.post("/mfa/verify", async (req, res) => {
       });
     }
 
-    const result = await verify({
-      secret: user.mfaSecret,
-      token: code.toString()
-    });
+    // Verify authenticator code
+    const isValid =
+      otplib.authenticator.verify({
+        token: code.toString(),
+        secret: user.mfaSecret
+      });
 
-    if (!result.valid) {
+    if (!isValid) {
       return res.status(400).json({
         success: false,
         code: "INVALID_MFA_CODE",
