@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SecureID - Register</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="auth-page">
+
+    <section class="auth-card">
+
+      <!-- Brand -->
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <span>SecureID</span>
+      </div>
+
+
+      <div class="form-content">
+
+        <!-- ========================= -->
+        <!-- REGISTRATION SCREEN -->
+        <!-- ========================= -->
+
+        <div id="registrationScreen">
+
+          <h1>Create your account</h1>
+
+          <p class="subtitle">
+            Register to get started with SecureID.
+          </p>
+
+          <form id="registrationForm">
+
+            <!-- Full Name -->
+            <div class="form-group">
+
+              <label for="fullName">
+                Full Name
+              </label>
+
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              >
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="form-group">
+
+              <label for="email">
+                Email
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+              >
+
+            </div>
+
+
+            <!-- Mobile -->
+            <div class="form-group">
+
+              <label for="mobileNumber">
+                Mobile Number
+              </label>
+
+              <div class="mobile-input">
+
+                <select
+                  id="countryCode"
+                  name="countryCode"
+                >
+                  <option value="+91">+91</option>
+                  <option value="+1">+1</option>
+                  <option value="+44">+44</option>
+                  <option value="+61">+61</option>
+                </select>
+
+                <input
+                  type="tel"
+                  id="mobileNumber"
+                  name="mobileNumber"
+                  placeholder="Enter mobile number"
+                  autocomplete="tel"
+                  required
+                >
+
+              </div>
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+
+              <label for="password">
+                Password
+              </label>
+
+              <div class="password-input">
+
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  required
+                >
+
+                <button
+                  type="button"
+                  id="togglePassword"
+                  class="password-toggle"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+
+              </div>
+
+
+              <div class="password-rules">
+
+                <p id="lengthRule">
+                  • At least 8 characters
+                </p>
+
+                <p id="uppercaseRule">
+                  • One uppercase letter
+                </p>
+
+                <p id="numberRule">
+                  • One number
+                </p>
+
+                <p id="specialRule">
+                  • One special character
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Terms -->
+            <div class="terms">
+
+              <input
+                type="checkbox"
+                id="termsAccepted"
+                name="termsAccepted"
+              >
+
+              <label for="termsAccepted">
+
+                I agree to the
+
+                <a href="#" onclick="return false;">
+                  Terms & Conditions
+                </a>
+
+                and
+
+                <a href="#" onclick="return false;">
+                  Privacy Policy
+                </a>
+
+              </label>
+
+            </div>
+
+
+            <!-- Error -->
+            <p
+              id="formError"
+              class="form-error"
+            ></p>
+
+
+            <!-- Create Account -->
+            <button
+              type="submit"
+              id="createAccountButton"
+              class="primary-button"
+            >
+              Create Account
+            </button>
+
+          </form>
+
+
+          <!-- Login -->
+          <p class="login-link">
+
+            Already have an account?
+
+            <a
+              href="#"
+              onclick="return false;"
+            >
+              Login
+            </a>
+
+          </p>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- EMAIL OTP SCREEN -->
+        <!-- ========================= -->
+
+        <div
+          id="emailOtpScreen"
+          class="screen hidden"
+        >
+
+          <div class="otp-icon">
+            ✉
+          </div>
+
+          <h1>
+            Verify your email
+          </h1>
+
+          <p class="subtitle">
+            Enter the 6-digit code sent to your email address.
+          </p>
+
+
+          <!-- Six OTP Boxes -->
+          <div class="otp-input-container">
+
+            <input
+              type="text"
+              id="emailOtp1"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+            >
+
+            <input
+              type="text"
+              id="emailOtp2"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="emailOtp3"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="emailOtp4"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="emailOtp5"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="emailOtp6"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+          </div>
+
+
+          <p
+            id="emailOtpError"
+            class="form-error"
+          ></p>
+
+
+          <button
+            type="button"
+            id="verifyEmailOtpButton"
+            class="primary-button"
+          >
+            Verify Email
+          </button>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- SMS OTP SCREEN -->
+        <!-- ========================= -->
+
+        <div
+          id="smsOtpScreen"
+          class="screen hidden"
+        >
+
+          <div class="otp-icon">
+            📱
+          </div>
+
+          <h1>
+            Verify your mobile
+          </h1>
+
+          <p class="subtitle">
+            Enter the 6-digit code sent to your mobile number.
+          </p>
+
+
+          <!-- Six OTP Boxes -->
+          <div class="otp-input-container">
+
+            <input
+              type="text"
+              id="smsOtp1"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+            >
+
+            <input
+              type="text"
+              id="smsOtp2"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="smsOtp3"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="smsOtp4"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="smsOtp5"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="smsOtp6"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+          </div>
+
+
+          <p
+            id="smsOtpError"
+            class="form-error"
+          ></p>
+
+
+          <button
+            type="button"
+            id="verifySmsOtpButton"
+            class="primary-button"
+          >
+            Verify Mobile
+          </button>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- MFA SETUP SCREEN -->
+        <!-- ========================= -->
+
+        <div
+          id="mfaSetupScreen"
+          class="screen hidden"
+        >
+
+          <h1>
+            Set up multi-factor authentication
+          </h1>
+
+          <p class="subtitle">
+            Add an extra layer of security to your SecureID account.
+          </p>
+
+
+          <div class="mfa-options">
+
+            <!-- Authenticator -->
+            <button
+              type="button"
+              class="mfa-option"
+              id="authenticatorOption"
+            >
+
+              <div class="mfa-option-icon">
+                🔐
+              </div>
+
+              <div class="mfa-option-content">
+
+                <strong>
+                  Authenticator App
+                </strong>
+
+                <span>
+                  Use Microsoft Authenticator or another
+                  authenticator app.
+                </span>
+
+              </div>
+
+            </button>
+
+
+            <!-- SMS -->
+            <button
+              type="button"
+              class="mfa-option"
+              id="smsMfaOption"
+            >
+
+              <div class="mfa-option-icon">
+                📱
+              </div>
+
+              <div class="mfa-option-content">
+
+                <strong>
+                  SMS Authentication
+                </strong>
+
+                <span>
+                  Receive verification codes by SMS.
+                </span>
+
+              </div>
+
+            </button>
+
+
+            <!-- Email -->
+            <button
+              type="button"
+              class="mfa-option"
+              id="emailMfaOption"
+            >
+
+              <div class="mfa-option-icon">
+                ✉️
+              </div>
+
+              <div class="mfa-option-content">
+
+                <strong>
+                  Email Authentication
+                </strong>
+
+                <span>
+                  Receive verification codes by email.
+                </span>
+
+              </div>
+
+            </button>
+
+          </div>
+
+
+          <p
+            id="mfaSetupError"
+            class="form-error"
+          ></p>
+
+
+          <button
+            type="button"
+            id="continueMfaButton"
+            class="primary-button"
+          >
+            Continue
+          </button>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- AUTHENTICATOR SETUP SCREEN -->
+        <!-- ========================= -->
+
+        <div
+          id="authenticatorSetupScreen"
+          class="screen hidden"
+        >
+
+          <h1>
+            Set up your authenticator
+          </h1>
+
+          <p class="subtitle">
+            Scan the QR code with Microsoft Authenticator
+            or another authenticator app.
+          </p>
+
+
+          <div class="qr-container">
+
+            <img
+              id="mfaQrCode"
+              src=""
+              alt="Authenticator setup QR code"
+            >
+
+          </div>
+
+
+          <p class="setup-key-label">
+            Can't scan the QR code?
+          </p>
+
+          <p
+            class="setup-key"
+            id="mfaSecret"
+          >
+            -
+          </p>
+
+
+          <p
+            id="authenticatorSetupError"
+            class="form-error"
+          ></p>
+
+
+          <button
+            type="button"
+            id="continueAuthenticatorButton"
+            class="primary-button"
+          >
+            Continue
+          </button>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- AUTHENTICATOR VERIFY -->
+        <!-- ========================= -->
+
+        <div
+          id="authenticatorVerifyScreen"
+          class="screen hidden"
+        >
+
+          <div class="otp-icon">
+            🔐
+          </div>
+
+          <h1>
+            Verify your authenticator
+          </h1>
+
+          <p class="subtitle">
+            Enter the 6-digit code shown in your authenticator app.
+          </p>
+
+
+          <!-- Six MFA Boxes -->
+          <div class="otp-input-container">
+
+            <input
+              type="text"
+              id="mfaCode1"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+            >
+
+            <input
+              type="text"
+              id="mfaCode2"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="mfaCode3"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="mfaCode4"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="mfaCode5"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+            <input
+              type="text"
+              id="mfaCode6"
+              class="otp-box"
+              maxlength="1"
+              inputmode="numeric"
+            >
+
+          </div>
+
+
+          <p
+            id="mfaVerifyError"
+            class="form-error"
+          ></p>
+
+
+          <button
+            type="button"
+            id="verifyMfaButton"
+            class="primary-button"
+          >
+            Verify
+          </button>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- REGISTRATION SUCCESS -->
+        <!-- ========================= -->
+
+        <div
+          id="registrationSuccessScreen"
+          class="screen hidden"
+        >
+
+          <div class="success-icon">
+            ✓
+          </div>
+
+          <h1>
+            You're all set!
+          </h1>
+
+          <p class="subtitle">
+            Your SecureID account has been successfully created.
+          </p>
+
+
+          <div class="verification-summary">
+
+            <div class="verification-item">
+              <span>Email</span>
+              <span class="verified">
+                ✓ Verified
+              </span>
+            </div>
+
+            <div class="verification-item">
+              <span>Mobile</span>
+              <span class="verified">
+                ✓ Verified
+              </span>
+            </div>
+
+            <div class="verification-item">
+              <span>Authenticator</span>
+              <span class="verified">
+                ✓ Enabled
+              </span>
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            id="continueToLoginButton"
+            class="primary-button"
+          >
+            Continue to Login
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
